@@ -14,19 +14,13 @@ Golden Wind is a hardware and firmware project intended to play the piano sectio
 - A passive buzzer connected to the configured PWM output
 - An ST-LINK programmer/debugger (built into the NUCLEO-L476RG)
 - CMake 3.20 or newer
+- Git and an internet connection for the first CMake configuration
 - An `arm-none-eabi-gcc` toolchain available on `PATH`
 - OpenOCD for flashing through ST-LINK
 
 ## Build
 
-Run these commands from the project root. The STM32CubeL4 package must be present under `third_party/STM32CubeL4`. If it is missing, download it with its submodules:
-
-```sh
-mkdir -p third_party
-git clone --recursive --depth 1 https://github.com/STMicroelectronics/STM32CubeL4.git third_party/STM32CubeL4
-```
-
-Configure and build the firmware:
+Run these commands from the project root. CMake downloads the STM32CubeL4 package and the required HAL/CMSIS submodules into `build/_deps` during the first configuration:
 
 ```sh
 cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake

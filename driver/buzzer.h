@@ -1,8 +1,9 @@
-#ifndef BUZZER_H
-#define BUZZER_H
+#include "stdint.h"
 
-#include <stdint.h>
+typedef struct {
+    uint16_t frequency;
+    uint32_t duration_ms;
+} BuzzerNote;
 
-void buzzer_play(uint16_t frequency);
-
-#endif
+void driver_buzzer_play(BuzzerNote note);
+void driver_buzzer_stop(void);

@@ -1,9 +1,7 @@
+#include "driver/timer.h"
+
 #include "stm32l4xx_hal.h"
 #include "stm32l4xx_hal_tim.h"
-
-
-#define TIM_CLOCK_HZ 80000000U
-#define TIM_COUNTER_HZ 1000000U
 
 static TIM_HandleTypeDef m_tim_handler = {
     .Instance = TIM2,
@@ -46,5 +44,30 @@ void driver_timer_start_tim_pwm(void){
 
 void driver_timer_stop_tim_pwm(void){
   HAL_TIM_PWM_Stop(&m_tim_handler, TIM_CHANNEL_1);
+}
+
+void driver_timer_set_frequency(uint32_t frequency_hz)
+{
+    if (frequency_hz == 0 ||
+        frequency_hz > TIM_COUNTER_HZ / 2)
+        return;
+
+    uint32_t period = TIM_COUNTER_HZ / frequency_hz;
+
+    __HAL_TIM_SET_AUTORELOAD(
+        &m_tim_handler,
+        period - 1
+    );
+
+    __HAL_TIM_SET_COMPARE(
+        &m_tim_handler,
+        TIM_CHANNEL_1,
+        period / 2
+    );
+
+    HAL_TIM_GenerateEvent(
+        &m_tim_handler,
+        TIM_EVENTSOURCE_UPDATE
+    );
 }
 
